@@ -190,10 +190,13 @@ line_ys = tensor_1d([1.8, 1.2, 4.2, 3.3])
 
 print(sum(sqr(t_sub(line_ys, line(line_xs)([0,0])))))
 
+print(line(line_xs)([0.0099,0]))
+
 def l2_loss (target: Callable) -> Callable:
     return lambda xs, ys: lambda theta: sum(sqr(t_sub(ys, target(xs)(theta))))
 
 print(l2_loss(line)(line_xs, line_ys)([0.0099,0]))
+
 
 
 #def loss ()
