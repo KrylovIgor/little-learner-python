@@ -23,7 +23,7 @@ print (loss)
 grads = torch.autograd.grad(loss, theta)
 print (grads)
 
-def gradient_descent (obj: Callable[[list[torch.Tensor]], torch.Tensor], alpha: float, revs: int, theta: list[float], debug: bool = False) -> list[float]:
+def gradient_descent (obj: Callable[[list[torch.Tensor]], torch.Tensor], alpha: float, revs: int, theta: list[float], debug: bool = False) -> list[torch.Tensor]:
     big_theta = [p.detach().clone().requires_grad_(True) for p in theta]
     for i in range(revs):
         loss = obj(big_theta)
@@ -48,7 +48,7 @@ def quad (x: torch.Tensor) -> Callable[[list[torch.Tensor]], torch.Tensor]:
         return y
     return y_coordinate
 
-theta = [torch.tensor(0.0, requires_grad=True), ] * 3
+theta = [torch.tensor(0.0, requires_grad=True) for _ in range(3)]
 
 quad_loss_function = l2_loss(quad)(quad_xs, quad_ys)
 print("Gradient Descent for a quadratic function:")
